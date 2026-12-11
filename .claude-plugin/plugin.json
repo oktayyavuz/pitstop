@@ -1,0 +1,9 @@
+{
+  "name": "pitstop",
+  "version": "1.0.0",
+  "description": "Drive a self-hosted site from your laptop: an admin CLI that reuses your panel's rules, and remote updates with no build on the server, a watchdog swap in seconds and automatic rollback. English + Türkçe.",
+  "author": { "name": "oktayyavuz", "url": "https://github.com/oktayyavuz" },
+  "repository": "https://github.com/oktayyavuz/pitstop",
+  "license": "MIT",
+  "keywords": ["deploy", "cli", "admin", "watchdog", "rollback", "self-hosted", "vps", "nextjs", "windows-server", "turkish"]
+}

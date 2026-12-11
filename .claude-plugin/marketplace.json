@@ -1,0 +1,11 @@
+{
+  "name": "pitstop",
+  "owner": { "name": "oktayyavuz", "url": "https://github.com/oktayyavuz" },
+  "plugins": [
+    {
+      "name": "pitstop",
+      "source": "./",
+      "description": "Admin CLI + zero-build remote updates with watchdog and rollback, set up inside your own project. EN + TR."
+    }
+  ]
+}
