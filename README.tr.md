@@ -22,7 +22,9 @@ $ myapp commands --json | jq '.routes[].cmd'      # yapay zekâ ajanları bunu o
 - Her yazma işleminin `--dry-run` önizlemesi var. Silme ve toplu işlemler `--yes` ister.
 - Komutlar **sunucudaki listeden (manifest)** gelir: sitede yeni bir uç açınca CLI'da kendiliğinden görünür, CLI'ı yeniden derlemek gerekmez.
 - Uçbirimde okunur çıktı, boruya yazarken JSON verir. Çıkış kodları sabit; betikler ve ajanlar bunlara güvenebilir.
-- Anahtar işletim sisteminin anahtar deposunda durur. Sunucu yalnız özetini tutar.
+- **Admin panelinden eşleme**: paneldeki "CLI erişimi" kartından token üretip `myapp login`'e yapıştırırsın. Ya da
+  `myapp login --device` çalıştırıp ekranda çıkan kodu panelde onaylarsın; kopyala-yapıştır gerekmez. Yenilemek
+  ya da iptal etmek tek tık. Token işletim sisteminin anahtar deposunda durur, sunucu yalnız özetini tutar.
 
 **2. Sunucuda derleme yapmadan uzaktan güncelleme.**
 
@@ -39,6 +41,12 @@ derleniyor… 34 sn · yükleniyor 19,8 MB · 20261211-1402
   dosyaları kopyalar, yeni göç varsa göçü çalıştırır ve sağlık kontrolü yapar.
 - Site sağlıklı açılmazsa **kendiliğinden geri döner**. Bekçi yarıda çökerse, açılınca kaldığı yerden toparlar.
 - Kendini günceller (çıkış kodu 75) ve çöken siteyi yeniden açar. Elle zip kurulumu da yedek yol olarak çalışmaya devam eder.
+
+**3. Çevresindeki her şey.** Botlar ve arka plan işçileri aynı paketle gider, yeni sürüm gelince kendilerini
+yeniden başlatır. `myapp release android app.apk` mobil ya da masaüstü sürümü yayımlar, uygulamalar kendini
+buradan günceller. Veri yamaları tekrar çalıştırılabilir ve sağlıklı bir gönderimden sonra uygulanır. Uzun işler
+başlatılıp izlenebilir. Denetim kaydı "bunu kim değiştirdi?" sorusunu yanıtlar. Üretilen
+`docs/cli-for-agents.md` de "Claude düzeltsin" demeyi güvenli kılar.
 
 Ürettiği her şey **Türkçe ve İngilizce**: CLI yardımı, mesajlar, API hataları, bekçi günlüğü.
 
@@ -87,6 +95,8 @@ skills/pitstop/
   reference/remote-update.md paketle → yükle → teslim et, yığına göre notlar
   reference/watchdog.md      bekçi: gözetim + kurulum algoritması, Windows ve Linux
   reference/contract.md      dosyalar, ortam değişkenleri, aşamalar, HTTP: parçalar nasıl konuşur
+  reference/beyond.md        yan programlar, uygulama sürümleri, veri yamaları, işler, asistan rehberi
+  reference/first-install.md sunucuya tek elle kurulum
   reference/lessons.md       bir kere canlıyı bozmuş şeyler
 ```
 

@@ -23,7 +23,9 @@ $ myapp commands --json | jq '.routes[].cmd'      # agents read this
 - Every write has a `--dry-run` preview. Destructive and bulk actions need `--yes`.
 - Commands come from a **server manifest**: add a route on the site and it appears in the CLI, with no new CLI release.
 - It prints human-readable output in a terminal and JSON when piped. Exit codes stay stable for scripts and AI agents.
-- The key stays in the OS keyring, and the server keeps only its hash.
+- **Pairing from the admin panel**: generate a token in the panel's "CLI access" card and paste it into
+  `myapp login`, or run `myapp login --device` and approve the code in the panel with no copy-paste. Regenerate
+  or revoke with one click. The token stays in the OS keyring, and the server keeps only its hash.
 
 **2. Remote updates with no build on the server.**
 
@@ -40,6 +42,11 @@ building… 34 s · uploading 19.8 MB · 20261211-1402
   seconds, copies only the changed files, migrates only if there's a new migration, and health-checks the result.
 - **Automatic rollback** if the site doesn't come back healthy, plus crash recovery if the watchdog dies halfway.
 - It can update itself (exit code 75), restart the site after a crash, and still supports a manual zip install as a fallback.
+
+**3. Everything around it.** Bots and workers ride in the same package and restart themselves on a new version.
+`myapp release android app.apk` publishes mobile or desktop builds, and the apps update themselves from it.
+Data patches are idempotent and applied after a healthy ship, jobs can be started and watched, the audit log
+answers "who changed this?", and a generated `docs/cli-for-agents.md` makes "ask Claude to fix it" safe.
 
 Everything it generates speaks **English and Turkish**: CLI help, messages, API errors and watchdog logs.
 
@@ -88,6 +95,8 @@ skills/pitstop/
   reference/remote-update.md pack → upload → hand-off, per-stack notes
   reference/watchdog.md      supervisor + installer algorithm, Windows and Linux
   reference/contract.md      files, env vars, stages, HTTP: how the parts talk
+  reference/beyond.md        sidecars, app releases, data patches, jobs, agent guide
+  reference/first-install.md the one manual install on the server
   reference/lessons.md       the things that broke production once
 ```
 

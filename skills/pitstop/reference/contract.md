@@ -29,7 +29,7 @@ variables below. Change one side, change the others.
 | `<APP>_HEALTH` | start.bat → watchdog | comma separated paths that must return 200, first one is the main check, e.g. `/,/api/health` |
 | `<APP>_LANG` | anywhere | `en` or `tr`; otherwise detected from `LANG` |
 | `<APP>_WATCHDOG=1` | watchdog → site | the site refuses uploads without it (nobody would install them) |
-| `<APP>_KEY_SHA256` | server `.env` | sha256 hex of the key. The plain key never sits on the server |
+| `<APP>_KEY_SHA256` | server `.env` | only for projects without an admin panel: sha256 of the key. Otherwise the panel issues the token and the DB holds its hash |
 | `<APP>_SITE`, `<APP>_KEY` | developer machine | optional overrides for the CLI (CI, scripts). Normally `<app> login` stores the key in the OS keyring |
 
 ## Stages (`status.json.stage`)
@@ -48,7 +48,8 @@ Failure ends in `failed` (nothing was touched, or the swap never started) or `ro
 - `*    /api/<app>/v1/<path>` → admin routes. Body `{ dryRun: true }` = preview; destructive routes need `{ confirm: true }`
 
 All of them: `Authorization: Bearer <key>`, `Accept-Language: en|tr`. Errors: `{ "error": "…" }` + HTTP status.
-Without `<APP>_KEY_SHA256` every endpoint answers 404 (closed, not advertised).
+With no active token (none issued or all revoked, and no `<APP>_KEY_SHA256`), every endpoint answers 404: closed, not advertised.
+- `POST /api/<app>/pair` → `{ deviceCode, userCode, expiresIn }` · `POST /api/<app>/pair/poll` → `{ pending }` / `{ token }` (once) / 4xx (optional device pairing)
 
 ## Exit codes (CLI)
 
